@@ -1,4 +1,5 @@
 # spatial-cv-lab
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021236.svg)](https://doi.org/10.5281/zenodo.25021236)
 
 What actually causes the spatial cross-validation inflation? A controlled experiment, on data where
 each candidate cause can be switched off.
@@ -86,6 +87,13 @@ than a Matérn or exponential covariance. The ranges are approximate.
 
 `src/run_factorial.py` is the first attempt, kept because the report of a failed manipulation is part
 of the result.
+
+## Cite it
+
+    beici-dev (2026). What causes the spatial cross-validation inflation: a controlled experiment.
+    Zenodo. https://doi.org/10.5281/zenodo.25021236
+
+This release specifically: https://doi.org/10.5281/zenodo.25021237
 
 ## Related
 
