@@ -3,12 +3,12 @@ message: "If you use this work, please cite the archived release."
 title: "What causes the spatial cross-validation inflation: a controlled experiment"
 authors:
   - name: "beici-dev"
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-12-10"
-doi: "10.5281/zenodo.25021237"
+doi: "10.5281/zenodo.25021371"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25021237"
+    value: "10.5281/zenodo.25021371"
     description: "This release"
   - type: doi
     value: "10.5281/zenodo.25021236"
