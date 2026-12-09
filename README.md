@@ -67,6 +67,44 @@ The locatability manipulation was verified before it was used. A first attempt a
 columns to the features and moved locatability from 18.3 to 19.5 times chance, which is not a
 manipulation at all; the null result from that run is not reported as a finding.
 
+## On real data
+
+The same measurements on California housing, at 55 km blocks.
+
+| condition | locatability | residual range | inflation |
+| --- | ---: | ---: | ---: |
+| without coordinate columns | 0.85x | 196 km | +0.0082 |
+| with coordinate columns | 3.24x | 107 km | +0.0275 |
+
+Adding two coordinate columns raises locatability, shortens the residual, and raises the inflation.
+The directions agree with the controlled experiment.
+
+The magnitudes do not transfer, and the reason is worth stating: **the locatability index depends on
+how position is binned.** On the same feature set, changing only the grid used to define a position
+moves it from 1.76 to 3.72 times chance:
+
+| grid | 2x2 | 3x3 | 5x5 | 8x8 | 11x11 | 20x20 | 40x40 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| locatability | 1.76 | 2.31 | 2.10 | 3.27 | 2.61 | 3.51 | 3.72 |
+
+So a published locatability ratio is not comparable with one measured under a different spatial
+partition, and the ratio does not measure a property of the data on its own. The residual's range,
+by contrast, is in kilometres and does not depend on the grid.
+
+## Measuring the residual's range
+
+`src/diagnose.py` computes it: out-of-fold probability residuals, aggregated within spatial cells,
+then an exponential variogram whose practical range is the statistic the experiment says governs the
+inflation.
+
+Aggregation is not optional. A probability residual from a binary label carries irreducible variance
+near 0.25, which is independent between samples and swamps the spatial signal: fitting a variogram to
+raw residuals returns the lower bound of the search range on every test. Averaging within cells
+divides that noise by the root of the count per cell.
+
+The estimator recovers a known range on synthetic fields between 50 and 400 km to within a factor of
+about 1.7, and is unreliable outside that window.
+
 ## What this does not do
 
 The evidence is synthetic. It establishes that the mechanism is sufficient and necessary in a
@@ -85,7 +123,7 @@ than a Matérn or exponential covariance. The ranges are approximate.
     python src/analyse.py
     pytest tests -q
 
-`src/run_factorial.py` is the first attempt, kept because the report of a failed manipulation is part
+`src/run_real_data.py` reproduces the California numbers. `src/run_factorial.py` is the first attempt, kept because the report of a failed manipulation is part
 of the result.
 
 ## Cite it

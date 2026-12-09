@@ -1,0 +1,46 @@
+{
+ "conditions": [
+  {
+   "condition": "without coordinates",
+   "locatability": 0.85,
+   "residual_range_km": 196.3,
+   "inflation": 0.0082
+  },
+  {
+   "condition": "with coordinates",
+   "locatability": 3.24,
+   "residual_range_km": 107.3,
+   "inflation": 0.0275
+  }
+ ],
+ "grid_dependence": [
+  {
+   "grid": "2x2",
+   "locatability": 1.76
+  },
+  {
+   "grid": "3x3",
+   "locatability": 2.31
+  },
+  {
+   "grid": "5x5",
+   "locatability": 2.1
+  },
+  {
+   "grid": "8x8",
+   "locatability": 3.27
+  },
+  {
+   "grid": "11x11",
+   "locatability": 2.61
+  },
+  {
+   "grid": "20x20",
+   "locatability": 3.51
+  },
+  {
+   "grid": "40x40",
+   "locatability": 3.72
+  }
+ ]
+}
