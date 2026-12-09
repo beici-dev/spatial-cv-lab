@@ -174,7 +174,7 @@ of the result.
     beici-dev (2026). What causes the spatial cross-validation inflation: a controlled experiment.
     Zenodo. https://doi.org/10.5281/zenodo.25021236
 
-This release specifically: https://doi.org/10.5281/zenodo.25021371
+This release specifically: https://doi.org/10.5281/zenodo.25021712
 
 ## Related
 
