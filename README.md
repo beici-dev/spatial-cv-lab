@@ -105,6 +105,49 @@ divides that noise by the root of the count per cell.
 The estimator recovers a known range on synthetic fields between 50 and 400 km to within a factor of
 about 1.7, and is unreliable outside that window.
 
+## Class imbalance, and the survey that started this
+
+Everything above used balanced labels. Real prospectivity data does not, and the British Columbia
+survey has 1,397 positives in 60,479 samples, 2.3%. If the inflation depends on that, then
+measurements made on balanced data understate the problem exactly where it matters.
+
+| positive rate | independent residual | structured residual | sd |
+| --- | ---: | ---: | ---: |
+| 50% | +0.0030 | +0.0720 | 0.048 |
+| 20% | +0.0028 | +0.0757 | 0.049 |
+| 10% | +0.0056 | +0.0799 | 0.057 |
+| 5% | +0.0042 | +0.0809 | 0.045 |
+| 2% | +0.0144 | +0.1257 | 0.018 |
+| 1% | +0.0132 | +0.2169 | 0.101 |
+
+Two things happen as positives become rarer.
+
+**The inflation triples**, from 0.072 at a balanced rate to 0.217 at one percent, with the residual
+structure held fixed.
+
+**Imbalance also acquires an effect of its own.** With an independent residual, the inflation rises
+from 0.003 to 0.014 as the positive rate falls. It is still an order of magnitude below the structured
+case, so the residual remains the dominant term, but a rarity effect exists and it is not zero.
+
+The spread across three seeds also grows, to 0.101 at one percent. With rare positives the inflation
+estimate is itself unstable, which matters for anyone reporting a single number.
+
+### On the real survey
+
+Applied to British Columbia at 1 degree blocks (about 110 km):
+
+| samples | positive rate | residual range | measured inflation |
+| ---: | ---: | ---: | ---: |
+| 60,479 | 2.31% | 118.5 km | +0.0292 |
+
+The controlled experiment predicts +0.126 for those settings. **It over-predicts by a factor of four.**
+
+That is worth stating plainly rather than tuning away. The mechanism transfers: this dataset has a
+long residual range and a rare positive class, which are the two conditions the experiment says are
+necessary. The magnitude does not. A synthetic generator with four smooth covariates and a single
+residual field is not a model of a real geochemical survey, and the honest summary is that the
+experiment establishes the mechanism while leaving the magnitudes to be measured case by case.
+
 ## What this does not do
 
 The evidence is synthetic. It establishes that the mechanism is sufficient and necessary in a
@@ -123,7 +166,7 @@ than a Matérn or exponential covariance. The ranges are approximate.
     python src/analyse.py
     pytest tests -q
 
-`src/run_real_data.py` reproduces the California numbers. `src/run_factorial.py` is the first attempt, kept because the report of a failed manipulation is part
+`src/run_real_data.py` reproduces the California numbers and `src/imbalance.py` the British Columbia ones. `src/run_factorial.py` is the first attempt, kept because the report of a failed manipulation is part
 of the result.
 
 ## Cite it

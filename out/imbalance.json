@@ -1,0 +1,94 @@
+{
+ "imbalance": [
+  {
+   "prevalence": 0.5,
+   "residual_range": 0.0,
+   "inflation": 0.0030419300000000447,
+   "sd": 0.0016752204051555548,
+   "n": 3
+  },
+  {
+   "prevalence": 0.5,
+   "residual_range": 100.0,
+   "inflation": 0.07197038000000004,
+   "sd": 0.048221818227045556,
+   "n": 3
+  },
+  {
+   "prevalence": 0.2,
+   "residual_range": 0.0,
+   "inflation": 0.0027537083333333268,
+   "sd": 0.0029638957502936794,
+   "n": 3
+  },
+  {
+   "prevalence": 0.2,
+   "residual_range": 100.0,
+   "inflation": 0.07570916145833333,
+   "sd": 0.048692800615591385,
+   "n": 3
+  },
+  {
+   "prevalence": 0.1,
+   "residual_range": 0.0,
+   "inflation": 0.005557708333333318,
+   "sd": 0.005506692537370479,
+   "n": 3
+  },
+  {
+   "prevalence": 0.1,
+   "residual_range": 100.0,
+   "inflation": 0.07989985185185182,
+   "sd": 0.05695227059335275,
+   "n": 3
+  },
+  {
+   "prevalence": 0.05,
+   "residual_range": 0.0,
+   "inflation": 0.00416346491228059,
+   "sd": 0.0007428718170899879,
+   "n": 3
+  },
+  {
+   "prevalence": 0.05,
+   "residual_range": 100.0,
+   "inflation": 0.08093356140350871,
+   "sd": 0.0452390312824357,
+   "n": 3
+  },
+  {
+   "prevalence": 0.02,
+   "residual_range": 0.0,
+   "inflation": 0.014365327380952309,
+   "sd": 0.005111883477984467,
+   "n": 3
+  },
+  {
+   "prevalence": 0.02,
+   "residual_range": 100.0,
+   "inflation": 0.12569440901360537,
+   "sd": 0.018349714007946483,
+   "n": 3
+  },
+  {
+   "prevalence": 0.01,
+   "residual_range": 0.0,
+   "inflation": 0.01318573232323239,
+   "sd": 0.010399401689023181,
+   "n": 3
+  },
+  {
+   "prevalence": 0.01,
+   "residual_range": 100.0,
+   "inflation": 0.216947601010101,
+   "sd": 0.10115721170956823,
+   "n": 3
+  }
+ ],
+ "british_columbia": {
+  "samples": 60479,
+  "prevalence": 0.023098926900246366,
+  "residual_range_km": 118.5,
+  "inflation": 0.0292
+ }
+}

@@ -39,7 +39,7 @@ def smooth_field(xy: np.ndarray, scale: float, rng, n_waves: int = 24) -> np.nda
 def make_dataset(seed: int, n: int = 4000, extent: float = 1000.0,
                  covariate_range: float = 300.0, residual_range: float = 100.0,
                  locatability: float = 0.0, n_features: int = 4,
-                 residual_weight: float = 1.0):
+                 residual_weight: float = 1.0, prevalence: float = 0.5):
     """A classification problem in which each candidate cause can be switched off.
 
     The mechanism this isolates is the one the observational studies cannot: a spatially correlated
@@ -66,7 +66,7 @@ def make_dataset(seed: int, n: int = 4000, extent: float = 1000.0,
     else:
         signal = signal + rng.normal(size=n)
 
-    y = (signal > np.quantile(signal, 0.5)).astype(int)
+    y = (signal > np.quantile(signal, 1.0 - prevalence)).astype(int)
 
     if locatability > 0:
         position = np.column_stack([(xy[:, 0] / extent - 0.5), (xy[:, 1] / extent - 0.5)])
