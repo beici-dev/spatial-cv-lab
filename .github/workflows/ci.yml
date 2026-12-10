@@ -42,3 +42,8 @@ jobs:
           assert struct["inflation"] > 0.02, struct["inflation"]
           print("the two conditions separate")
           PY
+
+      - name: Every measured number in the manuscript traces to a result file
+        run: |
+          pip install python-docx
+          python src/audit_paper.py

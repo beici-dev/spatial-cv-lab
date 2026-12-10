@@ -1,6 +1,6 @@
 # spatial-cv-lab
 
-**[Read this as a paper](https://doi.org/10.5281/zenodo.25041231)** — four pages, doi:10.5281/zenodo.25041231
+**[Read this as a paper](https://doi.org/10.5281/zenodo.25040929)** — four pages, doi:10.5281/zenodo.25040929
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021236.svg)](https://doi.org/10.5281/zenodo.25021236)
 
 What actually causes the spatial cross-validation inflation? A controlled experiment, on data where
@@ -176,12 +176,12 @@ of the result.
     beici-dev (2026). What causes the spatial cross-validation inflation: a controlled experiment.
     Zenodo. https://doi.org/10.5281/zenodo.25021236
 
-This release specifically: https://doi.org/10.5281/zenodo.25021712
+This release specifically: https://doi.org/10.5281/zenodo.25021236
 
 ## Related
 
 - [bc-prospectivity](https://github.com/beici-dev/bc-prospectivity) - the observational study this
-  experiment follows from, with a preprint at [10.5281/zenodo.25000643](https://doi.org/10.5281/zenodo.25000643)
+  experiment follows from, with a preprint at [10.5281/zenodo.25000642](https://doi.org/10.5281/zenodo.25000642)
 - [sedchem](https://github.com/beici-dev/sedchem) · [minform](https://github.com/beici-dev/minform)
   · [petrocalc](https://github.com/beici-dev/petrocalc) · [grainstat](https://github.com/beici-dev/grainstat)
 

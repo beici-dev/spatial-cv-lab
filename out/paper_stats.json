@@ -1,0 +1,107 @@
+{
+ "n_runs": 54,
+ "n_independent": 18,
+ "n_structured": 36,
+ "independent_mean": 0.0004,
+ "independent_max": 0.0036,
+ "locatability_min": 1.3,
+ "locatability_max": 39.3,
+ "independent_t": 0.92,
+ "independent_p": 0.371,
+ "high_loc_independent": 0.0005,
+ "high_loc_structured": 0.0529,
+ "high_loc_welch_t": -7.82,
+ "high_loc_p": 6.226021063676652e-06,
+ "structured_r": 0.844,
+ "structured_p": 1.0377595242911943e-10,
+ "structured_slope": 0.00139,
+ "locatability_by_covariate_range": {
+  "30 km": 1.7,
+  "100 km": 9.0,
+  "300 km": 36.8
+ },
+ "imbalance": {
+  "0.5_0": {
+   "inflation": 0.003,
+   "sd": 0.0017
+  },
+  "0.5_100": {
+   "inflation": 0.072,
+   "sd": 0.0482
+  },
+  "0.2_0": {
+   "inflation": 0.0028,
+   "sd": 0.003
+  },
+  "0.2_100": {
+   "inflation": 0.0757,
+   "sd": 0.0487
+  },
+  "0.1_0": {
+   "inflation": 0.0056,
+   "sd": 0.0055
+  },
+  "0.1_100": {
+   "inflation": 0.0799,
+   "sd": 0.057
+  },
+  "0.05_0": {
+   "inflation": 0.0042,
+   "sd": 0.0007
+  },
+  "0.05_100": {
+   "inflation": 0.0809,
+   "sd": 0.0452
+  },
+  "0.02_0": {
+   "inflation": 0.0144,
+   "sd": 0.0051
+  },
+  "0.02_100": {
+   "inflation": 0.1257,
+   "sd": 0.0183
+  },
+  "0.01_0": {
+   "inflation": 0.0132,
+   "sd": 0.0104
+  },
+  "0.01_100": {
+   "inflation": 0.2169,
+   "sd": 0.1012
+  }
+ },
+ "british_columbia": {
+  "samples": 60479,
+  "prevalence": 0.023098926900246366,
+  "residual_range_km": 118.5,
+  "inflation": 0.0292
+ },
+ "bc_positives": 1397,
+ "california_without_coordinates": {
+  "locatability": 0.85,
+  "residual_range_km": 196.3,
+  "inflation": 0.0082
+ },
+ "california_with_coordinates": {
+  "locatability": 3.24,
+  "residual_range_km": 107.3,
+  "inflation": 0.0275
+ },
+ "locatability_grid_min": 1.76,
+ "locatability_grid_max": 3.72,
+ "failed_manipulation": {
+  "weight_0": 18.3,
+  "weight_5": 19.5
+ },
+ "quoted_from_observational_study": {
+  "locatability_without_noise": 25.0,
+  "locatability_with_noise": 17.9,
+  "inflation_without_noise": 0.003,
+  "inflation_with_noise": 0.05,
+  "locatability_fine_cells": 24.3,
+  "locatability_coarse_cells": 18.0,
+  "inflation_coarse_cells": 0.049,
+  "inflation_fine_cells": 0.041,
+  "source": "doi:10.5281/zenodo.25000643"
+ }
+}
