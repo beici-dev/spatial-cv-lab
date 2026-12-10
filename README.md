@@ -1,4 +1,6 @@
 # spatial-cv-lab
+
+**[Read this as a paper](https://doi.org/10.5281/zenodo.25040930)** — four pages, doi:10.5281/zenodo.25040930
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021236.svg)](https://doi.org/10.5281/zenodo.25021236)
 
 What actually causes the spatial cross-validation inflation? A controlled experiment, on data where
