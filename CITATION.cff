@@ -5,10 +5,10 @@ authors:
   - name: "beici-dev"
 version: "0.3.0"
 date-released: "2026-12-10"
-doi: "10.5281/zenodo.25021712"
+doi: "10.5281/zenodo.25042866"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25021712"
+    value: "10.5281/zenodo.25042866"
     description: "This release"
   - type: doi
     value: "10.5281/zenodo.25021236"
