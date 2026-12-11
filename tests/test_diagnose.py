@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Tests for the diagnostic module.
 
 The estimator is the part of this project most likely to be reused on real data, so its properties

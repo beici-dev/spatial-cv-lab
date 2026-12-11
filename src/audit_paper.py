@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Every measured number in the manuscript must appear in a result file.
 
 A limitation worth stating rather than hiding: this audit matches by value, and value matching

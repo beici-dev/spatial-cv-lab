@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Publication figures for the paper.
 
 Three figures, each carrying one claim. They are drawn from the saved result files, not recomputed,

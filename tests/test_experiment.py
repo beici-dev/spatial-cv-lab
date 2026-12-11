@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Tests for the synthetic experiment.
 
 These check the generator rather than the findings. If the generator stops producing data with the

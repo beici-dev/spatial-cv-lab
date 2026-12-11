@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Estimate the spatial range of a model's residual, from data alone.
 
 The controlled experiment says the inflation is governed by how far the residual is spatially

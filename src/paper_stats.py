@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Every statistic quoted in the paper, computed once and saved.
 
 A number in a manuscript that is not in a result file cannot be checked by a reader. This script

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """The factorial run: residual range crossed with block size crossed with locatability.
 
 Every cell is measured on three independent seeds, so the reported number is a mean and the spread

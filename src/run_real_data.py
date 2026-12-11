@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Two measurements on real data, using the diagnostic module.
 
 1. On California housing, does adding coordinate columns move locatability and inflation in the same

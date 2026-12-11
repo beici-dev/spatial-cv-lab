@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Class imbalance, and the British Columbia survey as a case.
 
 The controlled experiment used balanced labels. Real prospectivity data does not: the British

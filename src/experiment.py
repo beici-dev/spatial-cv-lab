@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """A controlled experiment on what drives the spatial cross-validation inflation.
 
 Observational studies cannot separate the candidate causes, because on real data they move together.

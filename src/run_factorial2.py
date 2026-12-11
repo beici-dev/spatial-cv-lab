@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """The corrected factorial.
 
 The first attempt manipulated locatability by appending coordinate columns, which did nothing: the
