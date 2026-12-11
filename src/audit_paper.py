@@ -1,5 +1,13 @@
 """Every measured number in the manuscript must appear in a result file.
 
+A limitation worth stating rather than hiding: this audit matches by value, and value matching
+produces coincidences. A stored proportion of 0.0782 registers as 7.82 once percentages are
+considered, so a manuscript figure can appear traceable without having come from that file. The
+check catches a hand-edited number that appears nowhere, and it does not prove provenance. The
+statistics the paper quotes in prose are additionally produced by src/paper_stats.py, which writes
+them to out/paper_stats.json in one pass, so their provenance is the script rather than the match.
+
+
 Reads PAPER.docx, removes section numbers, DOIs, figure references and headings, then asks of each
 remaining number whether it can be found in out/*.json or out/*.csv at any sensible precision.
 Exits non-zero if a measured number is unexplained.
@@ -16,7 +24,9 @@ from docx import Document
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 
-ALLOWED = {"1000", "4000", "55", "40", "12", "2017", "2026", "913"}
+# Experimental constants, bibliographic details, and one theoretical quantity: 0.25 is the
+# irreducible variance p(1-p) of a probability residual at a balanced label rate.
+ALLOWED = {"1000", "4000", "55", "40", "12", "2017", "2026", "913", "0.25"}
 
 
 def main():
@@ -40,19 +50,26 @@ def main():
                 value = float(match.group(0))
             except ValueError:
                 continue
+            # results are stored as proportions and the text sometimes writes percentages,
+            # so register both forms or the audit silently skips every percentage
             for places in (0, 1, 2, 3, 4):
                 values.add(abs(round(value, places)))
+                values.add(abs(round(value * 100.0, places)))
 
     def traced(number):
         try:
             value = abs(float(number))
         except ValueError:
             return True
-        return any(round(value, places) in values for places in (0, 1, 2, 3, 4))
+        # the comparison must never be coarser than the manuscript's own precision:
+        # rounding 7.82 to zero places gives 8.0, which matches any 8 in any file, and
+        # an audit that accepts that is reporting a coincidence as provenance
+        places = len(number.split(".")[1]) if "." in number else 0
+        return any(round(value, q) in values for q in (places, places + 1, places + 2))
 
     decimals = set(re.findall(r"(?<![\d.])(\d+\.\d{1,4})(?![\d])", clean))
     integers = set(re.findall(r"(?<![\d.])(\d{2,6})(?![\d.])", clean))
-    missing = sorted(n for n in decimals if not traced(n))
+    missing = sorted(n for n in decimals if not traced(n) and n not in ALLOWED)
     missing += sorted(n for n in integers if not traced(n) and n not in ALLOWED)
 
     print(f"{len(decimals)} decimals, {len(integers)} integers")
