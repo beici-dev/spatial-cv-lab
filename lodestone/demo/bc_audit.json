@@ -1,0 +1,11 @@
+{
+ "samples": 48980,
+ "positives": 1397,
+ "reported_random_cv_auc": 0.8024,
+ "blocked_cv_auc": 0.6945,
+ "inflation": 0.108,
+ "block_km": 110.0,
+ "residual_range_km": 379.8,
+ "residual_cells": 282,
+ "locatability_x": 3.24
+}

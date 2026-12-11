@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LODESTONE — prospectivity maps, audited</title>
+<meta name="description" content="Every prospectivity map reports a cross-validation score it does not have. LODESTONE measures the difference, on a map you already have, in one command.">
+<style>
+  :root{--ink:#14171c;--mute:#5c6472;--line:#e5e7ec;--bg:#fcfcfd;--teal:#0a6b7c;--rust:#a8501b;--wash:#f1f6f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 26px}
+  header{padding:80px 0 50px;border-bottom:1px solid var(--line)}
+  .mark{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);font-weight:600}
+  h1{font-size:38px;line-height:1.16;margin:18px 0 18px;letter-spacing:-.025em;font-weight:650}
+  .lede{font-size:18.5px;color:var(--mute);margin:0;max-width:600px}
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 22px}
+  p{margin:0 0 15px}
+  pre{background:#12161c;color:#dfe6ef;padding:20px 22px;border-radius:5px;overflow-x:auto;
+      font:13px/1.62 "SF Mono",Consolas,monospace;margin:0 0 20px}
+  pre .k{color:#7fb8c8}
+  pre .r{color:#e0a06a}
+  table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:14.5px}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--mute);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+  code{font:13px/1.5 "SF Mono",Consolas,monospace;background:#eceff3;padding:2px 6px;border-radius:3px}
+  .note{background:var(--wash);border-left:3px solid var(--teal);padding:16px 20px;margin:24px 0;font-size:15px}
+  .note.warn{border-left-color:var(--rust)}
+  ul{margin:0 0 15px;padding-left:20px} li{margin-bottom:10px}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid #cadde2}
+  a:hover{border-bottom-color:var(--teal)}
+  .links{display:flex;gap:24px;flex-wrap:wrap}
+  footer{padding:40px 0 72px;color:var(--mute);font-size:13.5px}
+  footer a{color:var(--mute);border-bottom-color:var(--line)}
+  @media(max-width:600px){h1{font-size:29px}header{padding:52px 0 38px}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mark">LODESTONE</div>
+  <h1>Prospectivity maps, audited.</h1>
+  <p class="lede">Every prospectivity map reports a cross-validation score it does not have. On
+  spatially autocorrelated data the held-out deposit sits among training deposits that have already
+  memorised its neighbourhood. LODESTONE measures the difference, on a map you already have, in one
+  command.</p>
+</header>
+
+<section>
+  <h2>One command, one honest number</h2>
+  <p>Public British Columbia stream-sediment survey. 48,980 samples, 1,397 deposit sites, 86
+  geochemical features.</p>
+<pre><span class="k">$</span> python src/audit.py --data bc.parquet --label y --lat lat --lon lon --block-km 110
+
+  samples                <span class="k">48980</span>
+  positives              <span class="k">1397</span>  (2.85%)
+
+  reported random CV AUC <span class="k">0.8024</span>
+  blocked CV AUC         <span class="k">0.6945</span>   (blocks of 110 km)
+  inflation              <span class="r">+0.1080</span>
+
+  residual range         <span class="k">379.8 km</span> over 282 cells
+  locatability           <span class="k">3.24x</span> chance (grid dependent)</pre>
+  <p>Same model, same features, same data. The first score is what a cross-validation table prints.
+  The second is what survives when the model cannot memorise ground it has already seen.
+  <strong>A tenth of an AUC point.</strong></p>
+</section>
+
+<section>
+  <h2>Why the locatability column carries a warning</h2>
+  <p>The usual diagnostic in the literature is locatability, and published values are not comparable
+  across studies. On one feature set, changing only the grid used to define a position moves the
+  index from 1.76 to 3.72 times chance.</p>
+  <div class="note">A number that depends on an undocumented binning choice is not a measurement of
+  the data. This tool leads with the blocked score and reports the residual range in kilometres.</div>
+</section>
+
+<section>
+  <h2>What is behind it</h2>
+  <p>Three results, published, reproducible from public data with no account.</p>
+  <ul>
+    <li><strong>The mechanism.</strong> A controlled experiment where each candidate cause can be
+    switched off, 54 runs. A locatability of 39 times chance produced <strong>+0.0004</strong>
+    (p = 0.37) when the residual was independent. Both conditions together produced up to
+    <strong>+0.070</strong>. Neither is sufficient; both are necessary.</li>
+    <li><strong>The diagnostic.</strong> The range of the model's error is measurable from a map you
+    already have. One non-obvious step: probability residuals from a binary label carry irreducible
+    variance near 0.25 that swamps the spatial signal, so the residual must be aggregated within
+    cells before a variogram fits.</li>
+    <li><strong>The limit.</strong> The mechanism transfers to real data and the magnitudes do not.
+    On this survey the experiment predicts +0.126 where +0.029 is observed. The tool reports what it
+    measures and does not extrapolate.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Against the state of the art</h2>
+  <p>Frontier exploration companies now sell explainability: every target carries the geology that
+  drove it, so a geologist can ask whether it makes sense. That is necessary and it is not
+  sufficient.</p>
+  <div class="note warn">A leaked feature produces a target with a perfectly plausible geological
+  rationale. Legibility does not detect leakage. Measuring the score with the ground taken away does
+  — it is a different product, it is cheap to run, and no one currently sells it.</div>
+</section>
+
+<section>
+  <h2>Honest position</h2>
+  <p>Research and open-source software. No revenue, no team, no client. The audit has been run on
+  public data only. The accompanying deployment figure rests on 117 deposit samples, interval
+  [26.2, 43.2]. The tool reports its own limits.</p>
+</section>
+
+<section>
+  <h2>Read the work</h2>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.25000642">Three inflations in spatial machine learning</a>
+    <a href="https://doi.org/10.5281/zenodo.25040929">What actually inflates the split</a>
+    <a href="https://github.com/beici-dev/spatial-cv-lab">The experiment</a>
+  </div>
+</section>
+
+<footer>
+  <p>LODESTONE &middot; code MIT, text CC-BY-4.0 &middot;
+  <a href="https://github.com/beici-dev">github.com/beici-dev</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -150,6 +150,28 @@ necessary. The magnitude does not. A synthetic generator with four smooth covari
 residual field is not a model of a real geochemical survey, and the honest summary is that the
 experiment establishes the mechanism while leaving the magnitudes to be measured case by case.
 
+## The audit tool
+
+`lodestone/audit.py` runs the diagnostic on a map you already have and reports the number a drill
+programme faces, rather than the one a cross-validation table prints.
+
+```
+python lodestone/audit.py --data bc.parquet --label y --lat lat --lon lon --block-km 110
+```
+
+On a public British Columbia survey, 48,980 samples and 1,397 deposit samples:
+
+```
+  reported random CV AUC 0.8024
+  blocked CV AUC         0.6945   (blocks of 110 km)
+  inflation              +0.1080
+
+  residual range         379.8 km over 282 cells
+```
+
+The tool is licensed AGPL-3.0 rather than Apache-2.0, because it is the part intended to be a
+product rather than a citation. Everything else in this repository stays permissive.
+
 ## What this does not do
 
 The evidence is synthetic. It establishes that the mechanism is sufficient and necessary in a
