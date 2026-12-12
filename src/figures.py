@@ -4,33 +4,26 @@
 
 Three figures, each carrying one claim. They are drawn from the saved result files, not recomputed,
 so a reader can check any number against out/*.json.
-"""
-import json, pathlib
 
-import matplotlib
-matplotlib.use("Agg")
+Styling comes from figstyle.py: SciencePlots for the type proportions of a journal page, Crameri's
+maps where a continuous scale appears. Titles are in the captions, not in the images.
+"""
+import json
+import pathlib
+import sys
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import figstyle
+from figstyle import GREY, RED, RUST, TEAL, save
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
-
-INK = "#111318"
-MUTE = "#5c6672"
-TEAL = "#0a6b7c"
-RUST = "#c8631f"
-GREY = "#b0b7c3"
-RED = "#a03a3a"
-
-plt.rcParams.update({
-    "font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
-    "axes.edgecolor": MUTE, "axes.linewidth": .7,
-    "xtick.color": MUTE, "ytick.color": MUTE,
-    "figure.facecolor": "white", "axes.facecolor": "white",
-})
 
 
 def figure1():
@@ -51,8 +44,7 @@ def figure1():
     ax1.set_xticks(x); ax1.set_xticklabels([labels[o] for o in order])
     ax1.set_xlabel("correlation length of the model's residual")
     ax1.set_ylabel("random CV minus blocked CV (AUC)")
-    ax1.set_title("(a)  an independent residual leaves nothing to inflate")
-    ax1.legend(frameon=False, loc="upper left")
+    ax1.legend(frameon=True, loc="lower right")
 
     # (b) locatability, split by whether the residual is structured
     z = df[df.residual_range == 0]
@@ -64,12 +56,9 @@ def figure1():
     ax2.axhline(0, color=GREY, lw=.7)
     ax2.set_xlabel("locatability (times chance)")
     ax2.set_ylabel("inflation (AUC)")
-    ax2.set_title("(b)  locatability alone does not inflate the split")
-    ax2.legend(frameon=False, loc="upper left")
+    ax2.legend(frameon=True, loc="upper left")
 
-    fig.tight_layout()
-    fig.savefig(FIG / "fig1_conditions.png", dpi=200)
-    plt.close(fig)
+    save(fig, FIG / "fig1_conditions.png")
 
 
 def figure2():
@@ -91,12 +80,9 @@ def figure2():
     ax.minorticks_off()
     ax.set_xlabel("positive rate  (rarer to the right)")
     ax.set_ylabel("inflation (AUC)")
-    ax.set_title("Fewer positives, more inflation")
     ax.invert_xaxis()
-    ax.legend(frameon=False, loc="upper left")
-    fig.tight_layout()
-    fig.savefig(FIG / "fig2_imbalance.png", dpi=200)
-    plt.close(fig)
+    ax.legend(frameon=True, loc="upper left")
+    save(fig, FIG / "fig2_imbalance.png")
 
 
 def figure3():
@@ -111,11 +97,8 @@ def figure3():
     ax.set_ylim(1, 4.2)
     ax.set_xlabel("grid used to define a position")
     ax.set_ylabel("locatability (times chance)")
-    ax.set_title("The same features, seven different answers")
     ax.axhline(np.mean(values), color=GREY, lw=.8, ls=":")
-    fig.tight_layout()
-    fig.savefig(FIG / "fig3_grid.png", dpi=200)
-    plt.close(fig)
+    save(fig, FIG / "fig3_grid.png")
 
 
 if __name__ == "__main__":
