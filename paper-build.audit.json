@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS",
+  "rejected": false,
+  "slots": 29,
+  "sections": 5,
+  "numbers": {
+    "checked": 33,
+    "traced": 33,
+    "unexplained": 0
+  },
+  "issues": [],
+  "source": "D:\\spatial-cv-lab\\paper-spec.md",
+  "built": "2026-12-13T14:56:34.563Z"
+}
