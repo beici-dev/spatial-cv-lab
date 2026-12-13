@@ -21,11 +21,14 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 import docx
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def style_document(document: docx.Document) -> None:
@@ -36,15 +39,52 @@ def style_document(document: docx.Document) -> None:
     normal.paragraph_format.line_spacing = 1.25
 
 
+def git_commit(root: pathlib.Path) -> str:
+    """Short hash of the checkout the build ran in, or 'unknown' outside git."""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, timeout=10,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    return out or "unknown"
+
+
+def normalize_sidecar(record: dict) -> dict:
+    """Make the sidecar portable: no drive letters, no home directories.
+
+    `sciagent paper` records the source path it was handed, which is absolute. That path describes
+    one machine, not the manuscript, so it is rewritten relative to the repository root and the root
+    is stated explicitly. The numbers are left exactly as the audit wrote them.
+    """
+    source = record.get("source")
+    if source:
+        path = pathlib.Path(source)
+        try:
+            record["source"] = path.resolve().relative_to(ROOT).as_posix()
+        except (OSError, ValueError):
+            record["source"] = path.name
+    record["source_root"] = "."
+    record["generator"] = {"script": "src/paper2docx.py", "commit": git_commit(ROOT)}
+    return record
+
+
 def read_sidecar(markdown_path: pathlib.Path) -> dict | None:
     """The audit record `sciagent paper` writes beside the manuscript, if it exists."""
     sidecar = markdown_path.with_suffix("").with_suffix(".audit.json")
     if not sidecar.exists():
         return None
     try:
-        return json.loads(sidecar.read_text(encoding="utf-8"))
+        record = json.loads(sidecar.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return None
+    record = normalize_sidecar(record)
+    try:
+        sidecar.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    return record
 
 
 def stamp_text(record: dict | None) -> str:
