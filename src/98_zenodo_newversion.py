@@ -22,10 +22,10 @@ import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "scv"
-RECORD_ID = "25021712"
+RECORD_ID = "25194368"
 CONCEPT_DOI = "10.5281/zenodo.25021236"
-NEW_VERSION = "0.3.1"
-TAG = "v0.3.1"
+NEW_VERSION = "0.3.2"
+TAG = "v0.3.2"
 REPO_URL = "https://github.com/beici-dev/spatial-cv-lab"
 TITLE = "Residual spatial structure is necessary for the cross-validation gap; locatability sets its size"
 DESCRIPTION = (
@@ -34,15 +34,14 @@ DESCRIPTION = (
     "structure, the independent-residual arm is equivalent to zero within +/-0.005 (mean +0.0004, 95% "
     "interval [-0.0008, +0.0016], TOST p = 8.4e-5); with a structured residual the inflation rises with "
     "locatability (slope +0.00139 per unit, r = 0.880, p = 1.6e-4). Block size did not change the gap "
-    "(interaction p = 0.53). Class imbalance raises the structured inflation to +0.217 at a 1% positive "
-    "rate. Version 0.3.1 analyses cells rather than runs, withdraws the block-size claim, corrects the "
-    "British Columbia survey row to 48,980 samples, and retitles the paper: residual structure decides "
-    "whether there is a gap; locatability sets its size."
+    "(interaction p = 0.53). Version 0.3.2 redraws the three manuscript figures at cell level with "
+    "SciencePlots (cell means, equivalence band, updated captions), refreshes the README figures, and "
+    "regenerates the PDF."
 )
 ZIP_NAME = "spatial-cv-lab.zip"
-ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\spatial-cv-lab.zip")
+ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\spatial-cv-lab-0.3.2.zip")
 EXTRA_FILES = []
-STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_scv.json")
+STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_scv_032.json")
 API = "https://zenodo.org/api"
 TODAY = "2026-12-14"
 CURL = r"C:\Windows\System32\curl.exe"

@@ -3,12 +3,12 @@ message: "If you use this work, please cite the archived release."
 title: "Residual spatial structure is necessary for the cross-validation gap; locatability sets its size"
 authors:
   - name: "beici-dev"
-version: "0.3.1"
+version: "0.3.2"
 date-released: "2026-12-14"
-doi: "10.5281/zenodo.25194368"
+doi: "10.5281/zenodo.25200927"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25194368"
+    value: "10.5281/zenodo.25200927"
     description: "This release"
   - type: doi
     value: "10.5281/zenodo.25021236"
