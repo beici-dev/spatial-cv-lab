@@ -20,7 +20,8 @@ can.
 
 ## The answer
 
-Neither condition is sufficient on its own. Both are necessary.
+Residual structure is the condition that decides whether a gap exists; locatability sets its size.
+Block size, crossed at 50 and 200 km, did not change the gap in this design.
 
 | | independent residual | structured residual |
 | --- | ---: | ---: |
@@ -30,11 +31,13 @@ Neither condition is sufficient on its own. Both are necessary.
 
 ![inflation against locatability](figures/inflation_vs_locatability.png)
 
-Across eighteen runs with an independent residual, and a locatability spanning 1.3 to 39.3 times
-chance, the mean inflation is +0.0004 and does not differ from zero (t = 0.92, p = 0.37). At high
-locatability, the difference between an independent and a structured residual is +0.0005 against
-+0.0529 (Welch t = -7.82, p < 1e-4). Within the structured regime, locatability predicts the
-inflation almost linearly (r = +0.844, p = 1e-10).
+Across six independent cells (eighteen runs) with a locatability spanning 1.3 to 39.3 times chance,
+the mean inflation is +0.0004 with a 95% interval of [-0.0008, +0.0016], equivalent to zero within
+±0.005 (TOST p = 8.4e-5). At high locatability, the difference between an independent and a
+structured residual is +0.0004 against +0.0529 (Welch t = 4.87, p = 0.016). Within the structured
+cells, locatability predicts the inflation (r = +0.880, p = 1.6e-4, slope +0.00139 per unit, 95%
+interval [0.00086, 0.00192]). The block-size interaction is not significant (p = 0.53), so the
+data do not support the earlier claim that block size sets how much inflation is available.
 
 ![inflation against well size](figures/inflation_vs_residual.png)
 

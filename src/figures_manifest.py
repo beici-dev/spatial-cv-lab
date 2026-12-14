@@ -25,27 +25,37 @@ def main() -> None:
     # --- the factorial -------------------------------------------------------
     m["factorial"] = {
         "runs": stats["n_runs"],
-        "independent_runs": stats["n_independent"],
-        "structured_runs": stats["n_structured"],
+        "cells": stats["n_cells"],
+        "seeds_per_cell": stats["seeds_per_cell"],
+        "independent_cells": stats["n_independent_cells"],
+        "structured_cells": stats["n_structured_cells"],
     }
 
     # --- the two conditions --------------------------------------------------
     m["independent"] = {
         "mean": stats["independent_mean"],
         "max": stats["independent_max"],
-        "t": stats["independent_t"],
-        "p": stats["independent_p"],
+        "ci_low": stats["independent_ci_low"],
+        "ci_high": stats["independent_ci_high"],
+        "tost_p": stats["independent_tost_p"],
+        "equivalent": stats["independent_equivalent"],
     }
     m["structured"] = {
         "r": stats["structured_r"],
         "p": stats["structured_p"],
         "slope": stats["structured_slope"],
+        "slope_lo": stats["structured_slope_ci_low"],
+        "slope_hi": stats["structured_slope_ci_high"],
     }
     m["high_locatability"] = {
         "independent": stats["high_loc_independent"],
         "structured": stats["high_loc_structured"],
         "welch_t": stats["high_loc_welch_t"],
         "p": stats["high_loc_p"],
+    }
+    m["interaction"] = {
+        "structured_block_p": stats["interaction_structured_block_p"],
+        "range_block_p": stats["interaction_range_block_p"],
     }
     m["locatability"] = {
         "min": stats["locatability_min"],
@@ -93,6 +103,7 @@ def main() -> None:
         "independent.*": "paper_stats.json",
         "structured.*": "paper_stats.json",
         "high_locatability.*": "paper_stats.json",
+        "interaction.*": "paper_stats.json",
         "locatability.*": "paper_stats.json",
         "imbalance.*": "paper_stats.json",
         "california.*": "california.json:conditions",

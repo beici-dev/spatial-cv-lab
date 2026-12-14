@@ -24,41 +24,42 @@ OUT = ROOT / "out"
 
 def main():
     result = {}
-    df = pd.read_csv(OUT / "factorial2.csv")
-    result["n_runs"] = int(len(df))
+    # Factorial statistics are computed at the experimental-unit level (18 cells, 3 seeds each).
+    # The earlier version treated 54 runs as independent, which triples the effective n and turns
+    # seed noise into evidence.
+    original = pd.read_csv(OUT / "factorial2.csv")
+    cl = json.loads((OUT / "factorial_celllevel.json").read_text(encoding="utf-8"))
+    result["n_runs"] = cl["runs"]
+    result["n_cells"] = cl["cells"]
+    result["seeds_per_cell"] = cl["seeds_per_cell"]
+    result["n_independent_cells"] = cl["independent"]["cells"]
+    result["n_structured_cells"] = cl["structured"]["cells"]
+    result["independent_mean"] = round(cl["independent"]["mean"], 4)
+    result["independent_ci_low"] = round(cl["independent"]["ci95"][0], 4)
+    result["independent_ci_high"] = round(cl["independent"]["ci95"][1], 4)
+    result["independent_tost_p"] = cl["independent"]["tost"]["p"]
+    result["independent_equivalent"] = cl["independent"]["tost"]["equivalent"]
+    result["independent_max"] = round(float(original[original.residual_range == 0].inflation.max()), 4)
+    result["locatability_min"] = round(float(original.locatability.min()), 1)
+    result["locatability_max"] = round(float(original.locatability.max()), 1)
 
-    independent = df[df.residual_range == 0]
-    structured = df[df.residual_range > 0]
-    result["n_independent"] = int(len(independent))
-    result["n_structured"] = int(len(structured))
-    result["independent_mean"] = round(float(independent.inflation.mean()), 4)
-    result["independent_max"] = round(float(independent.inflation.max()), 4)
-    result["locatability_min"] = round(float(independent.locatability.min()), 1)
-    result["locatability_max"] = round(float(independent.locatability.max()), 1)
+    result["high_loc_independent"] = round(cl["high_locatability"]["independent_mean"], 4)
+    result["high_loc_structured"] = round(cl["high_locatability"]["structured_mean"], 4)
+    result["high_loc_welch_t"] = round(cl["high_locatability"]["welch_t"], 2)
+    result["high_loc_p"] = cl["high_locatability"]["welch_p"]
 
-    t, p = st.ttest_1samp(independent.inflation, 0.0)
-    result["independent_t"] = round(float(t), 2)
-    result["independent_p"] = round(float(p), 3)
-
-    hi = df[df.locatability > 20]
-    hi_indep = hi[hi.residual_range == 0].inflation
-    hi_struct = hi[hi.residual_range > 0].inflation
-    result["high_loc_independent"] = round(float(hi_indep.mean()), 4)
-    result["high_loc_structured"] = round(float(hi_struct.mean()), 4)
-    tw, pw = st.ttest_ind(hi_indep, hi_struct, equal_var=False)
-    result["high_loc_welch_t"] = round(float(tw), 2)
-    result["high_loc_p"] = float(pw)
-
-    r, pr = st.pearsonr(structured.locatability, structured.inflation)
-    slope = np.polyfit(structured.locatability, structured.inflation, 1)[0]
-    result["structured_r"] = round(float(r), 3)
-    result["structured_p"] = float(pr)
-    result["structured_slope"] = round(float(slope), 5)
+    result["structured_r"] = round(cl["structured"]["r"], 3)
+    result["structured_p"] = cl["structured"]["p"]
+    result["structured_slope"] = round(cl["structured"]["slope_per_locatability"], 5)
+    result["structured_slope_ci_low"] = round(cl["structured"]["slope_ci95"][0], 5)
+    result["structured_slope_ci_high"] = round(cl["structured"]["slope_ci95"][1], 5)
+    result["interaction_structured_block_p"] = cl["interactions"]["structured_x_block"]["p"]
+    result["interaction_range_block_p"] = cl["interactions"]["range_x_block_structured_only"]["p"]
 
     # 可定位性的标定值：协变量长度 -> 倍数
     calib = {}
-    for cov in sorted(df.covariate_range.unique()):
-        v = df[df.covariate_range == cov].locatability.mean()
+    for cov in sorted(original.covariate_range.unique()):
+        v = original[original.covariate_range == cov].locatability.mean()
         calib[f"{cov:g} km"] = round(float(v), 1)
     result["locatability_by_covariate_range"] = calib
 

@@ -1,4 +1,4 @@
-# Two conditions are necessary for the spatial cross-validation gap
+# Residual spatial structure is necessary for the cross-validation gap; locatability sets its size
 
 beici-dev
 
@@ -6,26 +6,33 @@ beici-dev
 
 Random cross-validation overstates the skill of a spatially autocorrelated model; grouped folds on
 contiguous spatial blocks do not. The field agrees on the phenomenon and disagrees on the mechanism,
-which matters because a mechanism tells you which datasets are at risk. In a factorial experiment of 54 runs, 18
-with an independent residual and 36 with a structured one, neither
-condition is sufficient alone. Across the independent runs, spanning locatability from
-1.3 to 39.3 times chance, the mean inflation is
-0.0004 and does not differ from zero (t = 0.92, p =
-0.371). At high locatability the contrast is direct: an independent residual gives
-0.0005 and a structured one 0.0529
-(Welch t = -7.82).
+which matters because a mechanism tells you which datasets are at risk. In a factorial experiment of
+18 cells (54 runs, 3 seeds each),
+6 with an independent residual and 12 with
+a structured one, residual structure is the condition that decides whether a gap exists. Across the
+independent cells, spanning locatability from 1.3 to 39.3 times
+chance, the mean inflation is 0.0004 with a 95% interval of
+[-0.0008, 0.0016], equivalent to zero within ±0.005
+(TOST p = 8.4e-5). At high locatability the contrast is direct: an independent
+residual gives 0.0004 and a structured one
+0.0529 (Welch t = 4.87, p =
+0.016).
 
 ## The two conditions
 
 The experiment crosses the two proposed mechanisms: whether the predictors can locate a sample, and
-whether the model's residual is itself spatially structured. Each run is evaluated twice, once with
+whether the model's residual is itself spatially structured. Each cell is evaluated twice, once with
 random four-fold folds and once with grouped folds on contiguous blocks, and the inflation is the
-difference. The first condition alone moves nothing. The second alone moves little. Together they
-produce the gap.
+difference. The design supports a narrower statement than "both are necessary". Without a structured
+residual the gap is zero at every locatability we tested; locatability alone, at the levels reached
+here, does not create one. With a structured residual the gap rises with locatability at a slope of
+0.00139 per unit (95% interval [0.00086,
+0.00192], r = 0.880, p = 1.6e-4).
 
-Across the structured runs the inflation rises with locatability at a slope of
-0.00139 per unit of locatability (r = 0.844, p =
-1.0e-10).
+The block size, crossed at 50 and 200 km, did not change the gap (interaction p =
+0.53; within the structured cells, residual range times block size
+p = 0.67). The earlier claim that block size sets how much inflation is
+available is not supported by this design, and is withdrawn.
 
 ## Imbalance
 
