@@ -35,6 +35,42 @@ The block size, crossed at 50 and 200 km, did not change the gap (interaction p 
 p = {{interaction.range_block_p:.2f}}). The earlier claim that block size sets how much inflation is
 available is not supported by this design, and is withdrawn.
 
+## Design and limitations
+
+The generator is a 1000 km square with 4,000 samples. Four covariates are sums of 24 plane waves
+whose wavelengths are 0.5 to 2 times the covariate correlation length; the label is a threshold on a
+linear combination of them plus a residual field, and setting the residual length to zero replaces
+that field with independent noise. Locatability is the accuracy of recovering a 10x10 grid cell from
+the covariates, divided by chance. The design is 3 covariate lengths x 3 residual lengths x 2 block
+sizes x 3 seeds.
+
+The limits are real. The fields are periodic plane-wave sums, not Matern fields, and the residual
+range is recovered with an exponential model, so the range is an effective wavelength rather than a
+covariance parameter. One model class, one grid geometry and three seeds per cell are used; the cell
+is the unit of inference, but three seeds give only a coarse estimate of seed variance. Feature-space
+extrapolation, a third route by which random CV can overstate skill, is not separated from residual
+autocorrelation here.
+
+## Related work
+
+Roberts et al. (2017) established that blocked estimates depend on how blocks are defined. Ploton et
+al. (2020) showed on large-scale ecological maps that spatial validation can collapse apparent skill,
+and Meyer and Pebesma (2021) formalised the feature-space route through an area of applicability.
+This experiment isolates residual structure and locatability under a generator where each can be
+switched off; it does not test the feature-space route, and it does not claim that its two conditions
+exhaust the mechanisms in the literature.
+
+## References
+
+Meyer, H., & Pebesma, E. (2021). Predicting into unknown space? Estimating the area of applicability
+of spatial prediction models. Methods in Ecology and Evolution, 12, 1620-1633.
+
+Ploton, P., et al. (2020). Spatial validation reveals poor predictive performance of large-scale
+ecological mapping models. Nature Communications, 11, 4540.
+
+Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial,
+hierarchical or phylogenetic structure. Ecography, 40, 913-929.
+
 ## Imbalance
 
 At a balanced positive rate with a structured residual the inflation is
