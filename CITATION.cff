@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the archived release."
-title: "What causes the spatial cross-validation inflation: a controlled experiment"
+title: "Residual spatial structure is necessary for the cross-validation gap; locatability sets its size"
 authors:
   - name: "beici-dev"
-version: "0.3.0"
-date-released: "2026-12-10"
-doi: "10.5281/zenodo.25021712"
+version: "0.3.1"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.25194368"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25021712"
+    value: "10.5281/zenodo.25194368"
     description: "This release"
   - type: doi
     value: "10.5281/zenodo.25021236"
