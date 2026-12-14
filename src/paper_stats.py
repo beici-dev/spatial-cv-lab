@@ -109,7 +109,7 @@ def main():
         "locatability_coarse_cells": 18.0,
         "inflation_coarse_cells": 0.049,
         "inflation_fine_cells": 0.041,
-        "source": "doi:10.5281/zenodo.25000643",
+        "source": "doi:10.5281/zenodo.25000642",
     }
 
     path = OUT / "paper_stats.json"

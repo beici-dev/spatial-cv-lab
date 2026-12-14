@@ -48,6 +48,7 @@ def main():
 
     clean = re.sub(r"10\.\d{4,}/\S+", " ", body)
     clean = re.sub(r"https?://\S+", " ", clean)
+    clean = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", " ", clean)  # a date stamp is metadata, not a measurement
     clean = re.sub(r"\b(Figure|Section|doi:)\s*\S*", " ", clean)
 
     values = set()
