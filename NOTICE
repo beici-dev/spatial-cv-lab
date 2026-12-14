@@ -1,12 +1,10 @@
 Copyright 2026 beici-dev
 
-Licensed under the Apache License, Version 2.0. See LICENSE. That licence covers the experiment,
-the figures and the manuscript produced by this repository.
+Licensed under the Apache License, Version 2.0. See LICENSE.
 
 Third-party material
 --------------------
 
-`lodestone/` is a separate work under AGPL-3.0 and is not covered by the Apache-2.0 licence above.
-Its own LICENSE file governs it; copyright remains with its authors.
-
-Python dependencies are referenced in `requirements.txt` and are not vendored.
+`lodestone/` is a separate work by the same author, Copyright 2026 beici-dev, licensed
+under AGPL-3.0-or-later (see `lodestone/LICENSE`); it is not covered by the Apache-2.0
+licence above. The Python dependencies in `requirements.txt` are not vendored.

@@ -198,10 +198,16 @@ of the result.
 
 ## Cite it
 
-    beici-dev (2026). What causes the spatial cross-validation inflation: a controlled experiment.
-    Zenodo. https://doi.org/10.5281/zenodo.25021236
+    beici-dev (2026). Residual spatial structure is necessary for the cross-validation gap;
+    locatability sets its size. Zenodo. https://doi.org/10.5281/zenodo.25021236
 
 This release specifically: https://doi.org/10.5281/zenodo.25200927
+
+## License
+
+The experiment, figures and manuscript in this repository are licensed under the Apache License
+2.0 (`LICENSE`, `NOTICE`), copyright 2026 beici-dev. `lodestone/` is a separate AGPL-3.0-or-later
+work by the same author and is governed by its own `lodestone/LICENSE`.
 
 ## Related
 
