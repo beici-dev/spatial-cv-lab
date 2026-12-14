@@ -10,10 +10,10 @@
   },
   "issues": [],
   "source": "paper-spec.md",
-  "built": "2026-12-13T14:56:34.563Z",
+  "built": "2026-12-14T02:38:09.632Z",
   "source_root": ".",
   "generator": {
     "script": "src/paper2docx.py",
-    "commit": "e951f8e"
+    "commit": "9afa5d3"
   }
 }

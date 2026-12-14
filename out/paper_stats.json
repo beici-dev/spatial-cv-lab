@@ -11,7 +11,7 @@
  "high_loc_independent": 0.0005,
  "high_loc_structured": 0.0529,
  "high_loc_welch_t": -7.82,
- "high_loc_p": 6.226021063676652e-06,
+ "high_loc_p": 6.2260210636765795e-06,
  "structured_r": 0.844,
  "structured_p": 1.0377595242911943e-10,
  "structured_slope": 0.00139,
@@ -71,10 +71,10 @@
   }
  },
  "british_columbia": {
-  "samples": 60479,
-  "prevalence": 0.023098926900246366,
-  "residual_range_km": 118.5,
-  "inflation": 0.0292
+  "samples": 48980,
+  "prevalence": 0.02852184565128624,
+  "residual_range_km": 104.6,
+  "inflation": 0.0237
  },
  "bc_positives": 1397,
  "california_without_coordinates": {

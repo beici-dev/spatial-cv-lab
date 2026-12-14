@@ -3,7 +3,7 @@
 """Class imbalance, and the British Columbia survey as a case.
 
 The controlled experiment used balanced labels. Real prospectivity data does not: the British
-Columbia survey has 1,397 positives in 60,479 samples, 2.3%. If the inflation depends on that, then
+Columbia survey has 1,397 positives in 48,980 samples, 2.85%. If the inflation depends on that, then
 every measurement made on balanced data understates the problem in the applications that matter.
 
 Two things are measured here. First, the inflation as the positive rate falls, with the residual
@@ -78,6 +78,10 @@ def british_columbia(cell_km=50.0, block_km=110.0):
     bc = bc[bc.TYPE2.isin(["STRM", "LAKE"])].dropna(subset=["LAT", "LONG"]).reset_index(drop=True)
     sd = pd.read_parquet(root / "data" / "samples_dist.parquet")
     bc = bc.merge(sd[["MASTERID", "dist_por_km"]], on="MASTERID", how="inner")
+    # The 2-10 km band is ambiguous: the sample is too far to be a positive and too close to be a
+    # reliable negative. The geo study discards it; including it as a negative (the earlier version)
+    # inflated the denominator to 60,479 and diluted the positive rate to 2.31%.
+    bc = bc[(bc.dist_por_km <= 2.0) | (bc.dist_por_km >= 10.0)].reset_index(drop=True)
 
     units = pd.read_csv(root / "out" / "us_bc_units.csv")
     harmonised = set(units[(units.ratio >= 0.5) & (units.ratio <= 2)].elem.str.upper())

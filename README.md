@@ -110,7 +110,7 @@ about 1.7, and is unreliable outside that window.
 ## Class imbalance, and the survey that started this
 
 Everything above used balanced labels. Real prospectivity data does not, and the British Columbia
-survey has 1,397 positives in 60,479 samples, 2.3%. If the inflation depends on that, then
+survey has 1,397 positives in 48,980 samples, 2.85%. If the inflation depends on that, then
 measurements made on balanced data understate the problem exactly where it matters.
 
 | positive rate | independent residual | structured residual | sd |
@@ -140,9 +140,9 @@ Applied to British Columbia at 1 degree blocks (about 110 km):
 
 | samples | positive rate | residual range | measured inflation |
 | ---: | ---: | ---: | ---: |
-| 60,479 | 2.31% | 118.5 km | +0.0292 |
+| 48,980 | 2.85% | 104.6 km | +0.0237 |
 
-The controlled experiment predicts +0.126 for those settings. **It over-predicts by a factor of four.**
+The controlled experiment predicts +0.126 for those settings. **It over-predicts by a factor of five.**
 
 That is worth stating plainly rather than tuning away. The mechanism transfers: this dataset has a
 long residual range and a rare positive class, which are the two conditions the experiment says are
@@ -198,7 +198,7 @@ of the result.
     beici-dev (2026). What causes the spatial cross-validation inflation: a controlled experiment.
     Zenodo. https://doi.org/10.5281/zenodo.25021236
 
-This release specifically: https://doi.org/10.5281/zenodo.25021236
+This release specifically: https://doi.org/10.5281/zenodo.25021712
 
 ## Related
 

@@ -20,7 +20,7 @@ condition is sufficient alone. Across the independent runs, spanning locatabilit
 
 The experiment crosses the two proposed mechanisms: whether the predictors can locate a sample, and
 whether the model's residual is itself spatially structured. Each run is evaluated twice, once with
-random 5-fold folds and once with grouped folds on contiguous blocks, and the inflation is the
+random four-fold folds and once with grouped folds on contiguous blocks, and the inflation is the
 difference. The first condition alone moves nothing. The second alone moves little. Together they
 produce the gap.
 

@@ -86,9 +86,9 @@
   }
  ],
  "british_columbia": {
-  "samples": 60479,
-  "prevalence": 0.023098926900246366,
-  "residual_range_km": 118.5,
-  "inflation": 0.0292
+  "samples": 48980,
+  "prevalence": 0.02852184565128624,
+  "residual_range_km": 104.6,
+  "inflation": 0.0237
  }
 }
