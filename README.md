@@ -39,10 +39,10 @@ cells, locatability predicts the inflation (r = +0.880, p = 1.6e-4, slope +0.001
 interval [0.00086, 0.00192]). The block-size interaction is not significant (p = 0.53), so the
 data do not support the earlier claim that block size sets how much inflation is available.
 
-![inflation against well size](figures/inflation_vs_residual.png)
+![inflation against residual correlation length](figures/inflation_vs_residual.png)
 
-The residual's spatial structure, and the block size relative to it, set how much inflation is
-available. Locatability sets how much of it a random split can reach.
+Residual structure decides whether there is a gap; locatability sets its size. Block size, crossed at
+50 and 200 km, did not change the gap in this design.
 
 ## Why this matters in practice
 
@@ -148,8 +148,8 @@ Applied to British Columbia at 1 degree blocks (about 110 km):
 The controlled experiment predicts +0.126 for those settings. **It over-predicts by a factor of five.**
 
 That is worth stating plainly rather than tuning away. The mechanism transfers: this dataset has a
-long residual range and a rare positive class, which are the two conditions the experiment says are
-necessary. The magnitude does not. A synthetic generator with four smooth covariates and a single
+long residual range and a rare positive class, the conditions the experiment identifies as relevant.
+The magnitude does not. A synthetic generator with four smooth covariates and a single
 residual field is not a model of a real geochemical survey, and the honest summary is that the
 experiment establishes the mechanism while leaving the magnitudes to be measured case by case.
 
