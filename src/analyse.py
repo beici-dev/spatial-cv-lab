@@ -11,6 +11,8 @@ import pandas as pd
 from scipy import stats
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import figstyle  # noqa: F401  applies the shared SciencePlots style
 OUT = ROOT / "out"
 FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
@@ -58,40 +60,38 @@ def figure_residual(df):
     order = sorted(df.residual_range.unique())
     x = np.arange(len(order))
 
-    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    fig, ax = plt.subplots(figsize=(5.6, 3.2))
     for block, style, colour in zip(sorted(df.block_km.unique()), ("o-", "s--"),
-                                     ("#0a6b7c", "#c8631f")):
+                                     ("#0a6b7c", "#b8561a")):
         sub = df[df.block_km == block].groupby("residual_range").inflation.agg(["mean", "std"])
         sub = sub.reindex(order)
-        ax.errorbar(x, sub["mean"], yerr=sub["std"], fmt=style, capsize=4, color=colour,
-                    label=f"block {block:.0f} km")
-    ax.axhline(0, color="#999", lw=.8)
+        ax.errorbar(x, sub["mean"], yerr=sub["std"], fmt=style, capsize=2.5, color=colour,
+                    label=f"block {block:.0f} km", ms=4.5, mfc="white", mew=1.2)
+    ax.axhline(0, color="#9aa3ae", lw=.7)
     ax.set_xticks(x)
     ax.set_xticklabels([labels[o] for o in order])
     ax.set_xlabel("correlation length of the model's residual")
-    ax.set_ylabel("random CV minus blocked CV (AUC)")
-    ax.set_title("With an independent residual there is nothing to inflate")
-    ax.legend(frameon=False)
+    ax.set_ylabel("random − blocked CV (AUC)")
+    ax.legend(loc="upper left")
     fig.tight_layout()
-    fig.savefig(FIG / "inflation_vs_residual.png", dpi=170)
+    fig.savefig(FIG / "inflation_vs_residual.png", dpi=400)
     plt.close(fig)
 
 
 def figure_locatability(df):
-    fig, ax = plt.subplots(figsize=(7, 4.6))
+    fig, ax = plt.subplots(figsize=(5.6, 3.2))
     z = df[df.residual_range == 0.0]
     s = df[df.residual_range >= 100]
-    ax.scatter(z.locatability, z.inflation, s=26, c="#b0b7c3",
-               label="independent residual: no inflation to find")
-    ax.scatter(s.locatability, s.inflation, s=26, c="#a03a3a",
-               label="spatially correlated residual")
-    ax.axhline(0, color="#999", lw=.8)
-    ax.set_xlabel("locatability: how well the features recover a sample's position (x chance)")
+    ax.scatter(z.locatability, z.inflation, s=22, c="#9aa3ae", edgecolors="white", linewidths=0.5,
+               label="independent residual", zorder=3)
+    ax.scatter(s.locatability, s.inflation, s=22, c="#a03a3a", edgecolors="white", linewidths=0.5,
+               label="spatially correlated residual", zorder=3)
+    ax.axhline(0, color="#9aa3ae", lw=.7)
+    ax.set_xlabel("locatability (times chance)")
     ax.set_ylabel("inflation (AUC)")
-    ax.set_title("Locatability alone does not inflate the split")
-    ax.legend(frameon=False, loc="upper left")
+    ax.legend(loc="upper left")
     fig.tight_layout()
-    fig.savefig(FIG / "inflation_vs_locatability.png", dpi=170)
+    fig.savefig(FIG / "inflation_vs_locatability.png", dpi=400)
     plt.close(fig)
 
 
