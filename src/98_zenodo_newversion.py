@@ -22,10 +22,10 @@ import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "scv"
-RECORD_ID = "25194368"
+RECORD_ID = "25200927"
 CONCEPT_DOI = "10.5281/zenodo.25021236"
-NEW_VERSION = "0.3.2"
-TAG = "v0.3.2"
+NEW_VERSION = "0.3.3"
+TAG = "v0.3.3"
 REPO_URL = "https://github.com/beici-dev/spatial-cv-lab"
 TITLE = "Residual spatial structure is necessary for the cross-validation gap; locatability sets its size"
 DESCRIPTION = (
@@ -34,16 +34,18 @@ DESCRIPTION = (
     "structure, the independent-residual arm is equivalent to zero within +/-0.005 (mean +0.0004, 95% "
     "interval [-0.0008, +0.0016], TOST p = 8.4e-5); with a structured residual the inflation rises with "
     "locatability (slope +0.00139 per unit, r = 0.880, p = 1.6e-4). Block size did not change the gap "
-    "(interaction p = 0.53). Version 0.3.2 redraws the three manuscript figures at cell level with "
-    "SciencePlots (cell means, equivalence band, updated captions), refreshes the README figures, and "
-    "regenerates the PDF."
+    "(interaction p = 0.53). Version 0.3.3 fixes the working-paper header and reference DOIs, adds the "
+    "paper PDF as a separate file, and restores the full Apache-2.0 licence text and copyright notice. "
+    "The experiment, figures and manuscript are Apache-2.0; lodestone/ is a separate "
+    "AGPL-3.0-or-later work (see NOTICE)."
 )
 ZIP_NAME = "spatial-cv-lab.zip"
-ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\spatial-cv-lab-0.3.2.zip")
-EXTRA_FILES = []
-STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_scv_032.json")
+ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\spatial-cv-lab-0.3.3.zip")
+EXTRA_FILES = [("PAPER.pdf", ROOT / "PAPER.pdf")]
+STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_scv_033.json")
 API = "https://zenodo.org/api"
-TODAY = "2026-12-14"
+TODAY = "2026-12-15"
+LICENSE_ID = "apache-2.0"
 CURL = r"C:\Windows\System32\curl.exe"
 PROXY = "http://127.0.0.1:7897"
 
@@ -167,6 +169,7 @@ def publish() -> None:
     meta.update({
         "title": TITLE,
         "description": DESCRIPTION,
+        "license": LICENSE_ID,
         "version": NEW_VERSION,
         "publication_date": TODAY,
         "related_identifiers": [{
