@@ -46,9 +46,11 @@ sizes x 3 seeds.
 The limits are real. The fields are periodic plane-wave sums, not Matern fields, and the residual
 range is recovered with an exponential model, so the range is an effective wavelength rather than a
 covariance parameter. One model class, one grid geometry and three seeds per cell are used; the cell
-is the unit of inference, but three seeds give only a coarse estimate of seed variance. Feature-space
-extrapolation, a third route by which random CV can overstate skill, is not separated from residual
-autocorrelation here.
+is the unit of inference, but three seeds give only a coarse estimate of seed variance. Both
+estimators are compared to each other, not to the generator's true error: that would require
+evaluating on a fresh sample from the same realised field, which this design does not do.
+Feature-space extrapolation, a third route by which random CV can overstate skill, is not separated
+from residual autocorrelation here.
 
 ## Related work
 
