@@ -14,8 +14,7 @@ Reads PAPER.docx, removes section numbers, DOIs, figure references and headings,
 remaining number whether it can be found in out/*.json or out/*.csv at any sensible precision.
 Exits non-zero if a measured number is unexplained.
 
-The integers it does not explain are experimental constants (the 1000 km extent, the 4000 samples)
-and bibliographic details (a year, a page range), which is the expected result.
+The integers it does not explain are experimental constants (the 1000 km extent, the 4000 samples).
 """
 import pathlib
 import re
@@ -33,7 +32,14 @@ ALLOWED = {"1000", "4000", "55", "40", "12", "2017", "2026", "913", "0.25"}
 
 def main():
     doc = Document(str(ROOT / "PAPER.docx"))
-    parts = [p.text for p in doc.paragraphs if not (p.style.name or "").startswith("Heading")]
+    parts = []
+    for p in doc.paragraphs:
+        # Citations are not results: stop at the bibliography so years and page ranges are not
+        # reported as unexplained measurements.
+        if p.text.strip().lower() in ("references", "bibliography"):
+            break
+        if not (p.style.name or "").startswith("Heading"):
+            parts.append(p.text)
     for table in doc.tables:
         for row in table.rows:
             for cell in row.cells:
