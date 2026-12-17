@@ -205,7 +205,7 @@ of the result.
     beici-dev (2026). Residual spatial structure is necessary for the cross-validation gap;
     locatability sets its size. Zenodo. https://doi.org/10.5281/zenodo.25021236
 
-This release specifically: https://doi.org/10.5281/zenodo.25206705
+This release specifically: https://doi.org/10.5281/zenodo.25344578
 
 ## License
 
