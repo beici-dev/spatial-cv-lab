@@ -31,6 +31,8 @@ Block size, crossed at 50 and 200 km, did not change the gap in this design.
 
 ![inflation against locatability](figures/inflation_vs_locatability.png)
 
+*Figure 1. Cross-validation inflation as a function of locatability for independent and spatially structured residuals. Residual structure decides whether a gap exists; locatability sets its size.*
+
 Across six independent cells (eighteen runs) with a locatability spanning 1.3 to 39.3 times chance,
 the mean inflation is +0.0004 with a 95% interval of [-0.0008, +0.0016], equivalent to zero within
 ±0.005 (TOST p = 8.4e-5). At high locatability, the difference between an independent and a
@@ -40,6 +42,8 @@ interval [0.00086, 0.00192]). The block-size interaction is not significant (p =
 data do not support the earlier claim that block size sets how much inflation is available.
 
 ![inflation against residual correlation length](figures/inflation_vs_residual.png)
+
+*Figure 2. Inflation against residual correlation length across the factorial design. The interaction with block size is not significant in this design; the earlier block-size claim is withdrawn.*
 
 Residual structure decides whether there is a gap; locatability sets its size. Block size, crossed at
 50 and 200 km, did not change the gap in this design.

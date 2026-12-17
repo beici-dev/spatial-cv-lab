@@ -32,12 +32,12 @@ plt.rcParams.update({
 
 SEQ = cmc.batlow
 DIV = cmc.vik
-INK = "#12151b"
-MUTE = "#5c6672"
-TEAL = "#0a6b7c"
-RUST = "#b8561a"
-GREY = "#9aa3ae"
-RED = "#a03a3a"
+INK = "#1F2937"
+MUTE = "#5F6B78"
+TEAL = "#0F4D92"
+RUST = "#973F4E"
+GREY = "#B8C2CC"
+RED = "#7A1F2D"
 
 
 def save(fig, path):
